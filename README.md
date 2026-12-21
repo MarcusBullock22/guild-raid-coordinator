@@ -7,8 +7,8 @@ A Discord bot for World of Warcraft guilds. Members register a class, specializa
 From the repository root in a Python 3.11+ virtual environment:
 
 ```sh
-python -m pip install -r requirements.txt
-python bot.py
+python -m pip install -r dependencies/requirements.txt
+python -m raids
 ```
 
 The process reads `DISCORD_TOKEN` and `GUILD_ID` from its environment. Optional `DATABASE_PATH` defaults to `swamp.sqlite3`. The bot handles interactions while the Python process is running.
@@ -25,3 +25,9 @@ The application requires the Server Members intent and the `bot` and `applicatio
 | `/raid_cancel` | Cancels a raid for an authorized officer |
 
 Discord displays times in each member's time zone. Each account has one main character profile. Officer roles require manual assignment.
+
+## Code organization
+
+Run from the repository root to keep the same SQLite path. [Startup](raids/__main__.py) registers [guild administration](raids/administration.py), [raid commands](raids/commands.py) and [events](raids/events.py) on a single client. [Views](raids/views.py) own interactive components. [Storage](raids/storage.py) owns schema initialization and shared queries. [Settings](raids/settings.py) contains guild defaults and environment configuration.
+
+Run `python -m unittest discover` from the repository root for [offline tests](tests/).
